@@ -1,7 +1,7 @@
-# 21-NOV-2026
-# Zensical >= 0.1.3
+# 05-DEC-2026
+# Zensical >= 0.1.4
 # ---
-# Based on
+# This file is based on
 # https://github.com/maroph/zensical_sample/blob/main/zensical.toml
 [project]
 dev_addr = "localhost:8000"

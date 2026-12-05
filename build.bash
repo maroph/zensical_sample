@@ -11,8 +11,8 @@ declare -r COPYRIGHT="Copyright (C) 2026 Manfred Rosenboom"
 declare -r LICENSE="License: CC-BY 4.0 <https://creativecommons.org/licenses/by/4.0/>"
 #
 declare -r SCRIPT_NAME=$(basename $0)
-declare -r VERSION="0.2.0"
-declare -r VERSION_DATE="21-NOV-2026"
+declare -r VERSION="0.2.1"
+declare -r VERSION_DATE="03-DEC-2026"
 declare -r VERSION_STRING="${SCRIPT_NAME}  ${VERSION}  (${VERSION_DATE})"
 #
 ###############################################################################
@@ -249,6 +249,7 @@ print_environment() {
         echo "Zensical         : zensical not found in PATH"
     fi
     echo "Python           : $(python3 --version)"
+    echo "Git              : $(git --version)"
     echo "Operation System : $(uname -s) $(uname -r) $(uname -m) $(uname -o)"
     echo "                   $(uname -v)"
     if [ -r /etc/debian_version ]
@@ -639,17 +640,43 @@ fi
 # https://zensical.org/docs/guides/reproduction/
 if [ "${cmd}" = "reproduction" ]
 then
-    rm -fr reproduction
+    if [ ${force} -eq 1 ]
+    then
+        rm -fr reproduction
+    fi
+#
+    if [ -d reproduction ]
+    then
+        echo "${SCRIPT_NAME}: directory reproduction already exist"
+        exit 1
+    fi
+#
+    # create the Zensical reproduction project
     zensical new reproduction || exit 1
+    # create directory for issue related info
     mkdir reproduction/issue_info || exit 1
-    pip freeze > reproduction/issue_info/requirements.txt || exit 1
+#
     find reproduction -type d -exec chmod 755 {} \; || exit 1
     find reproduction -type f -exec chmod 644 {} \; || exit 1
-    cd reproduction/issue_info || exit 1
+#
+    cd reproduction || exit 1
+#
+    # create a local Git repository
+    echo "issue_info/" > .gitignore
+    chmod 644 .gitignore || exit 1
+    git init -q || exit 1
+    git add .gitignore .github docs zensical.toml || exit 1
+    git -c user.name=Reproduction -c user.email=reproduction@example.invalid -c commit.gpgsign=false commit -qm 'Initial commit' || exit 1
+    find .git -type d -exec chmod 755 {} \; || exit 1
+    find .git -type f -exec chmod 644 {} \; || exit 1
+#
+    cd issue_info || exit 1
+#
+    pip freeze > ./requirements.txt || exit 1
+    chmod 644 ./requirements.txt || exit 1
 #
     info_file="README.md"
     echo "# Reproduction Info" >${info_file}
-    chmod 644 ${info_file} || exit 1
     echo "## Environment" >>${info_file}
     echo '```' >>${info_file}
     print_environment >>${info_file}
@@ -661,15 +688,19 @@ then
     if [ -r ${SCRIPT_DIR}/venv/venv_create.bash ]
     then
         cp ${SCRIPT_DIR}/venv/venv_create.bash . || exit 1
-        chmod 755 venv_create.bash || exit 1
+        chmod 755 ./venv_create.bash || exit 1
         echo "* [venv_create.bash](venv_create.bash)" >>${info_file}
         echo "" >>${info_file}
     fi
+    chmod 644 ${info_file} || exit 1
+# 
+    cd ${SCRIPT_DIR} || exit 1
 #
     echo "${SCRIPT_NAME}: Zensical issue reproduction base configuration created"
     echo "${SCRIPT_NAME}: Add further information to file reproduction/issue_info/${info_file}"
     echo "${SCRIPT_NAME}: Pack reproduction configuration as ZIP file:"
     echo "${SCRIPT_NAME}: zip -r reproduction.zip reproduction"
+#
     exit 0
 fi
 #

@@ -1,6 +1,8 @@
 # Deploy Zensical site data to GitHub Page
 # https://github.com/maroph/zensical_sample/blob/main/.github/workflows/docs.yml
-# 15-NOV-2026
+# 16-DEC-2026
+# 
+# actions/checkout : add fetch-depth: 0 if you use any git-... plugin
 name: Documentation
 on:
   push:

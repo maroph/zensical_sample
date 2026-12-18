@@ -1,5 +1,5 @@
-# 05-DEC-2026
-# Zensical >= 0.1.4
+# 18-DEC-2026
+# Zensical >= 0.1.7
 # ---
 # This file is based on
 # https://github.com/maroph/zensical_sample/blob/main/zensical.toml
@@ -42,9 +42,13 @@ exclude_docs = """
 ##### """
 
 copyright = """
-Copyright &copy 2025-2026 <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> by <a href="https://maroph.github.io/">Manfred Rosenboom</a><br/>
-<a href="#__consent">Change cookie settings</a>
+Copyright &copy 2025-2026 <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> by <a href="https://maroph.github.io/">Manfred Rosenboom</a>
 """
+
+##### copyright = """
+##### Copyright &copy 2025-2026 <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a> by <a href="https://maroph.github.io/">Manfred Rosenboom</a><br/>
+##### <a href="#__consent">Change cookie settings</a>
+##### """
 
 
 nav = [
@@ -624,18 +628,18 @@ social = [
 ]
 
 
-# https://zensical.org/docs/setup/data-privacy/#cookie-consent
-[project.extra.consent]
-title = "Cookie consent"
-description = """
-    We use cookies to recognize your repeated visits and preferences, as well
-    as to measure the effectiveness of our documentation and whether users
-    find what they're searching for. With your consent, you're helping us to
-    make our documentation better.
-"""
-actions = [
-    "accept",
-    "reject",
-    "manage" 
-]
+##### # https://zensical.org/docs/setup/data-privacy/#cookie-consent
+##### [project.extra.consent]
+##### title = "Cookie consent"
+##### description = """
+#####     We use cookies to recognize your repeated visits and preferences, as well
+#####     as to measure the effectiveness of our documentation and whether users
+#####     find what they're searching for. With your consent, you're helping us to
+#####     make our documentation better.
+##### """
+##### actions = [
+#####     "accept",
+#####     "reject",
+#####     "manage" 
+##### ]
 
